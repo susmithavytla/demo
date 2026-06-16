@@ -1,0 +1,6 @@
+2026-06-12 12:32:38.303162+05:30 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "USERS" not found; SQL statement:
+DROP TABLE USERS [42102-232]
+2026-06-12 12:33:12.854110+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "USERS" not found (this database is empty); SQL statement:
+select u1_0.id,u1_0.active,u1_0.business_name,u1_0.created_at,u1_0.email,u1_0.password from users u1_0 where u1_0.email=? [42104-232]
