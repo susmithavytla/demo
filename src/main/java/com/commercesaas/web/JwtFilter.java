@@ -1,6 +1,7 @@
 
 package com.commercesaas.web;
 
+import com.commercesaas.entity.AuthenticatedUser;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -15,6 +16,8 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+import java.util.Collections;
+
 @Component
 public class JwtFilter extends OncePerRequestFilter {
 
@@ -46,6 +49,18 @@ public class JwtFilter extends OncePerRequestFilter {
             UserDetails userDetails = userDetailsService.loadUserByUsername(username);
 
             if (jwtUtil.validateToken(token, username)) {
+                AuthenticatedUser authenticatedUser =
+                        new AuthenticatedUser(
+                                username,
+                                jwtUtil.extractBusinessId(token),
+                                jwtUtil.extractRole(token)
+                        );
+
+                UsernamePasswordAuthenticationToken auth =
+                        new UsernamePasswordAuthenticationToken(
+                                authenticatedUser,
+                                null,
+                                Collections.emptyList());
                 UsernamePasswordAuthenticationToken authToken =
                         new UsernamePasswordAuthenticationToken(
                                 userDetails,

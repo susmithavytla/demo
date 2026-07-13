@@ -21,6 +21,8 @@ public class User {
     private String password;
     private Boolean active=true;
     private LocalDateTime createdAt;
+    @Column(unique = true,nullable = false)
+    private Long businessId;
 
 
     public String getPassword() {
@@ -46,5 +48,13 @@ public class User {
     public void setEmail(String email) {
         this.email = email;
     }
+    public Long getBusinessId() {
+        return businessId;
+    }
+
+    public void setBusinessId(Long businessId) {
+        this.businessId = businessId;
+    }
+
 
 }

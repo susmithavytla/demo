@@ -17,7 +17,7 @@ public class JwtUtil {
     }
 
     // Generate Token
-    public String generateToken(String username) {
+    public String generateToken(String username,Long businessId,String role) {
         return Jwts.builder()
                 .setSubject(username)
                 .setIssuedAt(new Date())
@@ -36,10 +36,30 @@ public class JwtUtil {
                 .getSubject();
     }
 
+    public Claims extractAllClaims(String token) {
+
+        return Jwts.parser()
+                .setSigningKey(getSigningKey())
+                .build()
+                .parseClaimsJws(token)
+                .getBody();
+    }
+    public Long extractBusinessId(String token) {
+
+        return extractAllClaims(token)
+                .get("businessId", Long.class);
+    }
+    public String extractRole(String token) {
+
+        return extractAllClaims(token)
+                .get("role", String.class);
+    }
+
     // Validate Token
     public boolean validateToken(String token, String username) {
         return (extractUsername(token).equals(username) && !isTokenExpired(token));
     }
+
 
     private boolean isTokenExpired(String token) {
         Date expiration = Jwts.parser()

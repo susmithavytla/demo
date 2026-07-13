@@ -61,7 +61,7 @@ public class AuthServiceImpl implements AuthService{
         if (!matches) {
             throw new RuntimeException("Invalid password");
         }
-        String token = jwt.generateToken(request.getEmail());
+        String token = jwt.generateToken(request.getEmail(),user.getBusinessId(),"BUSINESS_OWNER");
 
         return new AuthResponse("Login successful",token);
     }
