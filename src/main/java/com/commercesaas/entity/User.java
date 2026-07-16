@@ -6,6 +6,8 @@ import lombok.NoArgsConstructor;
 import jakarta.persistence.Id;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
+
 @Entity
 @Table(name="users")
 @NoArgsConstructor
@@ -22,7 +24,7 @@ public class User {
     private Boolean active=true;
     private LocalDateTime createdAt;
     @Column(unique = true,nullable = false)
-    private Long businessId;
+    private String businessId;
 
 
     public String getPassword() {
@@ -48,11 +50,11 @@ public class User {
     public void setEmail(String email) {
         this.email = email;
     }
-    public Long getBusinessId() {
+    public String getBusinessId() {
         return businessId;
     }
 
-    public void setBusinessId(Long businessId) {
+    public void setBusinessId(String businessId) {
         this.businessId = businessId;
     }
 

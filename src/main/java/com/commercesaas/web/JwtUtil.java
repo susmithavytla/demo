@@ -17,7 +17,7 @@ public class JwtUtil {
     }
 
     // Generate Token
-    public String generateToken(String username,Long businessId,String role) {
+    public String generateToken(String username,String businessId,String role) {
         return Jwts.builder()
                 .setSubject(username)
                 .setIssuedAt(new Date())

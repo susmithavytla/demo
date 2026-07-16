@@ -8,6 +8,9 @@ import com.commercesaas.entity.UserRepository;
 import com.commercesaas.web.JwtUtil;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import java.util.UUID;
+
+
 
 @Service
 public class AuthServiceImpl implements AuthService{
@@ -38,7 +41,7 @@ public class AuthServiceImpl implements AuthService{
                 passwordEncoder.encode(request.getPassword());
         // plain password for now
         user.setPassword(hashedPassword);
-
+        user.setBusinessId(UUID.randomUUID().toString());
         userRepository.save(user);
 
         return new AuthResponse("Signup successful",null);
